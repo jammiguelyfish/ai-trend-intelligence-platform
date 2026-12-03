@@ -30,7 +30,7 @@ chromadb==0.5.5
 scikit-learn==1.5.1
 
 # --- Utils ---
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 structlog==24.4.0
 tenacity==9.0.0
 orjson==3.10.7

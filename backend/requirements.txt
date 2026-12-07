@@ -1,36 +1,32 @@
 # --- Web ---
-fastapi==0.115.0
-uvicorn[standard]==0.30.6
-pydantic==2.8.2
-pydantic-settings==2.4.0
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+python-dotenv==1.2.4   # lets pydantic-settings read .env
 
 # --- DB ---
-SQLAlchemy==2.0.32
-alembic==1.13.2
-asyncpg==0.29.0
-aiosqlite==0.20.0
-psycopg2-binary==2.9.9
-
-# --- Data ---
-pandas==2.2.2
-numpy==1.26.4
+SQLAlchemy[asyncio]==2.1.10   # the asyncio extra brings greenlet (no longer automatic in 2.1)
+alembic==1.20.1
+aiosqlite==0.22.1
+asyncpg==0.32.0          # only when DATABASE_URL points at Postgres
+psycopg2-binary==2.9.13  # sync driver for Alembic against Postgres
 
 # --- HTTP & scraping ---
-httpx==0.27.2
-scrapy==2.11.2
-playwright==1.46.0
-beautifulsoup4==4.12.3
-lxml==5.3.0
+httpx==0.29.0
+beautifulsoup4==4.15.0
+lxml==6.2.1
+scrapy==2.20.0           # optional example spider (app/scraping/spiders)
 
 # --- AI / Embeddings ---
-sentence-transformers==3.0.1
-transformers==4.44.2
-torch==2.4.0
-chromadb==0.5.5
-scikit-learn==1.5.1
+# CI and the Docker image install the CPU build of torch first (see ci.yml).
+torch==2.15.0
+transformers==5.26.0
+sentence-transformers==6.3.0
+chromadb==1.5.9
+scikit-learn==1.9.1
+numpy==2.4.6
 
 # --- Utils ---
-python-dotenv==1.0.1
-structlog==24.4.0
-tenacity==9.0.0
-orjson==3.10.7
+structlog==26.1.0
+tenacity==9.2.1

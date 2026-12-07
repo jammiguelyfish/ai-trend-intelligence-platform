@@ -29,7 +29,11 @@ services:
       context: .
       dockerfile: docker/backend.Dockerfile
     container_name: trends-backend
-    env_file: .env
+    env_file:
+      - path: .env          # optional overrides; the defaults in backend/app/config.py work without it
+        required: false
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434   # the ollama service, not the backend container's own localhost
     depends_on:
       postgres:
         condition: service_healthy

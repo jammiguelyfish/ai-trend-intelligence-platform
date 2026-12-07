@@ -11,7 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY backend/requirements.txt /app/backend/requirements.txt
-RUN pip install --upgrade pip && pip install -r /app/backend/requirements.txt
+# The default Linux torch wheel pulls in ~2 GB of CUDA libraries the app never
+# uses; install the CPU build first so requirements.txt finds it satisfied.
+RUN pip install --upgrade pip     && pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu     && pip install -r /app/backend/requirements.txt
 
 COPY backend /app/backend
 

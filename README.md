@@ -44,8 +44,8 @@ A 100% free, locally-runnable, full-stack AI platform that scrapes developer/AI 
 
 ```
 +-----------+      +-----------+      +--------------+      +-----------+
-|  Sources  | ---> |  Scrapy   | ---> |  ETL/Clean   | ---> | Postgres  |
-| Reddit/HN |      | Playwright|      | Dedup/Norm   |      |  SQLite   |
+|  Sources  | ---> |  httpx    | ---> |  ETL/Clean   | ---> | Postgres  |
+| Reddit/HN |      |  Scrapy   |      | Dedup/Norm   |      |  SQLite   |
 | GH/arXiv  |      +-----------+      +--------------+      +-----------+
 +-----------+                                 |                   |
                                               v                   v

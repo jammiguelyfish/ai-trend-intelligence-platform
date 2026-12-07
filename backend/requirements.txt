@@ -25,7 +25,7 @@ transformers==5.26.0
 sentence-transformers==6.3.0
 chromadb==1.5.9
 scikit-learn==1.9.1
-numpy==2.4.6
+numpy==2.5.5
 
 # --- Utils ---
 structlog==26.1.0

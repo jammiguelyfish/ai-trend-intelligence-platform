@@ -1,9 +1,9 @@
 # --- Web ---
-fastapi==0.165.2
-uvicorn[standard]==0.55.0
+fastapi==0.169.1
+uvicorn[standard]==0.58.0
 pydantic==2.14.4
 pydantic-settings==2.16.4
-python-dotenv==1.2.4   # lets pydantic-settings read .env
+python-dotenv==1.2.5   # lets pydantic-settings read .env
 
 # --- DB ---
 SQLAlchemy[asyncio]==2.1.10   # the asyncio extra brings greenlet (no longer automatic in 2.1)
@@ -20,12 +20,12 @@ scrapy==2.20.0           # optional example spider (app/scraping/spiders)
 
 # --- AI / Embeddings ---
 # CI and the Docker image install the CPU build of torch first (see ci.yml).
-torch==2.15.0
-transformers==5.26.0
+torch==2.16.0
+transformers==5.27.1
 sentence-transformers==6.3.0
 chromadb==1.5.9
-scikit-learn==1.9.1
-numpy==2.4.6
+scikit-learn==1.10.0
+numpy==2.5.5
 
 # --- Utils ---
 structlog==26.1.0
